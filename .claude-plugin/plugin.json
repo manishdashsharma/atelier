@@ -1,0 +1,25 @@
+{
+  "name": "ui-ux",
+  "version": "1.0.0",
+  "description": "Opinionated UI/UX skills for Claude Code: Tailwind-first web and Expo apps, design direction, color, type, layout, motion, Apple-style fluid interaction, accessibility, UX writing, shadcn/ui, anti-slop passes, reviews, stress tests and reference-matching loops.",
+  "author": {
+    "name": "Manish Dash Sharma",
+    "url": "https://www.manishdashsharma.com/"
+  },
+  "homepage": "https://github.com/manishdashsharma/ui-ux-skills",
+  "repository": "https://github.com/manishdashsharma/ui-ux-skills",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "tailwind",
+    "shadcn",
+    "motion",
+    "animation",
+    "expo",
+    "react-native",
+    "accessibility",
+    "three.js"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "ui-ux-skills",
+  "owner": {
+    "name": "Manish Dash Sharma",
+    "url": "https://github.com/manishdashsharma"
+  },
+  "metadata": {
+    "description": "Opinionated UI/UX skills for building interfaces that look designed, not generated.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ui-ux",
+      "source": "./",
+      "description": "Tailwind-first UI/UX skills: design direction, tokens, motion, Apple-style interaction, Expo, shadcn/ui, accessibility, writing, anti-slop, reviews and reference-matching loops.",
+      "version": "1.0.0",
+      "author": { "name": "Manish Dash Sharma" },
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["ui", "ux", "tailwind", "shadcn", "motion", "expo", "accessibility"]
+    }
+  ]
+}

@@ -1,13 +1,24 @@
 {
-  "name": "ui-ux",
-  "version": "2.0.0",
-  "description": "Curated design and motion skills for websites that do not look AI-made: a website-build workflow plus Anthropic frontend-design, Taste, Impeccable, unslop, official GSAP skills, Three.js skills and Emil Kowalski's motion skills.",
+  "name": "atelier",
+  "version": "2.1.0",
+  "description": "Atelier: a design studio for Claude Code. A website-build workflow plus Anthropic frontend-design, Taste, Impeccable, unslop, official GSAP skills, Three.js skills, 21st.dev and Emil Kowalski's motion skills, for websites that do not look AI-made.",
   "author": {
     "name": "Manish Dash Sharma",
     "url": "https://www.manishdashsharma.com/"
   },
-  "homepage": "https://github.com/manishdashsharma/ui-ux-skills",
-  "repository": "https://github.com/manishdashsharma/ui-ux-skills",
+  "homepage": "https://github.com/manishdashsharma/atelier",
+  "repository": "https://github.com/manishdashsharma/atelier",
   "license": "MIT",
-  "keywords": ["ui", "ux", "design", "website", "motion", "animation", "gsap", "three.js", "taste", "impeccable"]
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "website",
+    "motion",
+    "animation",
+    "gsap",
+    "three.js",
+    "taste",
+    "impeccable"
+  ]
 }

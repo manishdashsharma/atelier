@@ -9,7 +9,7 @@ Websites that look made by hand, not made by AI.
 [![Skills](https://img.shields.io/badge/skills-53-f2b33d)](skills/)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-13261d)](https://docs.claude.com/en/docs/claude-code/plugins)
 
-[Install](#install) · [How it works](#how-it-works) · [What's inside](#whats-inside) · [Made with it](#made-with-it) · [About me](#about-me)
+[Install](#install) · [How it works](#how-it-works) · [What's inside](#whats-inside) · [About me](#about-me)
 
 </div>
 
@@ -72,11 +72,6 @@ These are not bundled, because of their licence or their size.
 | Style, palette and font-pair library | `npx skills add nextlevelbuilder/ui-ux-pro-max-skill` |
 | One special effect from Meng To | copy one folder from [MengTo/Skills](https://github.com/MengTo/Skills/tree/main/agent-skills) into `.claude/skills/` |
 | Ready-made 3D sections | [threeui.com](https://threeui.com), `npm install @designcodeio/threeui` |
-
-## Made with it
-
-- **An AI chat app landing page:** dark and fresh, a chat box that hands off to the app, a pinned scroll section and a border-beam composer.
-- **A village government school in Odisha:** English and ଓଡ଼ିଆ, class lists, timings and the UDISE record a parent or an inspector looks for.
 
 ## About me
 

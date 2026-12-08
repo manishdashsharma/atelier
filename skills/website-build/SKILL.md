@@ -5,6 +5,8 @@ description: Run the full workflow for building a website or landing page that d
 
 # Website build
 
+`21st-ui-build` and `21st-ui-review` are for UI inside an existing app. For a website or landing page, this workflow leads and uses the 21st skills only where named below.
+
 Three kinds of skills, in this order: a designer (taste), an animator (motion), a library (finished pieces). Then a review. Each bundled skill keeps its own rules; this skill only decides when each one runs.
 
 ## 0. Gather before anything else
@@ -12,7 +14,7 @@ Three kinds of skills, in this order: a designer (taste), an animator (motion), 
 Ask for what is missing, in one message:
 
 1. What is sold, and who buys it. One line each.
-2. A website the user loves, as a link. If they have none, point them to the sources at the end of this file and wait.
+2. A website the user loves, as a link. If they have none, run `21st-ui-reference` to find real references for each section, or point them to the sources at the end of this file, and wait.
 3. What they love about it: fonts, colours, spacing or motion.
 
 Study the reference for feel only. Never copy its content, copy, logo or brand.
@@ -29,7 +31,7 @@ Write a short plan:
 - the ONE moment on the page that should feel special
 - which motion tool each animated section uses (see step 2)
 
-When the user has no clear direction, offer three directions that differ in page structure, not only in colour or font, each with a small ASCII sketch of the section order. A hero, a card grid, three steps, a dark band and a footer is the default template; at least two directions must break it.
+When the user has no clear direction, offer three directions (`21st-ui-explore` can ground them in real references) that differ in page structure, not only in colour or font, each with a small ASCII sketch of the section order. A hero, a card grid, three steps, a dark band and a footer is the default template; at least two directions must break it.
 
 Stop and wait. Only an explicit "yes", "ok", "approve", "go" or a named direction counts as approval. A file path, a question or silence is not approval.
 
@@ -39,7 +41,9 @@ Stop and wait. Only an explicit "yes", "ok", "approve", "go" or a named directio
 - Scroll motion (words appearing on scroll, parallax, pinned sections, smooth scrolling): `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, plus `gsap-react` or `gsap-frameworks` for the stack. Check `gsap-performance` before finishing.
 - 3D (objects that follow the mouse, a turning product, a planet): `threejs-fundamentals` first, then the specific `threejs-*` skill; `threejs-react-three-fiber` in React; `threejs-performance` always.
 - Small interactions (buttons, menus, popovers, toasts, the moments people click): `emil-design-eng` and `animate`; `choreograph` for sequences, `gestures` for drag and swipe.
+- Ready-made components (a pricing section, a navbar, a testimonial block): `21st-cli-use` to find and install one from 21st.dev, then restyle it to the approved plan's fonts and colours.
 - Ready-made component transitions: use transitions.dev if installed (see Extras).
+- A glowing border on the one card that matters, an AI thinking indicator, or a voice-reactive input in React: `libraries-dev-effects`.
 
 Rules for every build:
 

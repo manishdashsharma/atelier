@@ -1,7 +1,7 @@
 {
   "name": "ui-ux",
-  "version": "1.0.0",
-  "description": "Opinionated UI/UX skills for Claude Code: Tailwind-first web and Expo apps, design direction, color, type, layout, motion, Apple-style fluid interaction, accessibility, UX writing, shadcn/ui, anti-slop passes, reviews, stress tests and reference-matching loops.",
+  "version": "2.0.0",
+  "description": "Curated design and motion skills for websites that do not look AI-made: a website-build workflow plus Anthropic frontend-design, Taste, Impeccable, unslop, official GSAP skills, Three.js skills and Emil Kowalski's motion skills.",
   "author": {
     "name": "Manish Dash Sharma",
     "url": "https://www.manishdashsharma.com/"
@@ -9,17 +9,5 @@
   "homepage": "https://github.com/manishdashsharma/ui-ux-skills",
   "repository": "https://github.com/manishdashsharma/ui-ux-skills",
   "license": "MIT",
-  "keywords": [
-    "ui",
-    "ux",
-    "design",
-    "tailwind",
-    "shadcn",
-    "motion",
-    "animation",
-    "expo",
-    "react-native",
-    "accessibility",
-    "three.js"
-  ]
+  "keywords": ["ui", "ux", "design", "website", "motion", "animation", "gsap", "three.js", "taste", "impeccable"]
 }

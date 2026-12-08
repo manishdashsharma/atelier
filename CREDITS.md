@@ -1,18 +1,17 @@
 # Credits
 
-These skills are a synthesis, rewritten into one Tailwind-first system. The ideas, rules and many exact values come from the work below. Thank you to every author.
+Everything under `skills/` except `website-build` is copied unchanged from the repositories below, at the listed commit. The only change: `taste-skill` is renamed to `design-taste-frontend`, its skill name. Each original licence is in `licenses/`.
 
-| Source | Author | License | Used in |
-| --- | --- | --- | --- |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | `motion-web`, `motion-native`, `apple-design`, `mobile-web`, `ui-polish`, `break-ui`, `learn-taste`, `ui-review` |
-| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Jakub Krehel | MIT | `color-system`, `typography`, `layout-spacing`, `ui-polish`, `accessibility`, `ux-writing`, `ui-review` |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) | CC BY 4.0 | `unslop`, `design-direction` |
-| [Leonxlnx/cook](https://github.com/Leonxlnx/cook) | Leonxlnx | MIT | `reference-match` (including `scripts/side-by-side.mjs`, unchanged) |
-| [codeswithroh/tastemaker](https://github.com/codeswithroh/tastemaker) | codeswithroh | MIT | `design-direction` (style lock, grounding in references, screen classification) |
-| [anthropics/skills](https://github.com/anthropics/skills) — frontend-design, theme-factory, canvas-design | Anthropic | Apache 2.0 | `design-direction`, `design-direction/references/themes.md`, `canvas-design`, `ux-writing` |
-| [shadcn/ui skill](https://ui.shadcn.com/docs/skills) | shadcn | MIT | `shadcn-ui` |
-| [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills) | Owl-Listener | MIT | `ux-strategy` |
+| Skills | Source | Author | Licence | Commit |
+| --- | --- | --- | --- | --- |
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Anthropic | Apache 2.0 | c82f95b |
+| `design-taste-frontend` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | MIT | 952435f |
+| `impeccable`, `agents/impeccable-*` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache 2.0 (see `licenses/impeccable-NOTICE.md`) | fc0f3c8 |
+| `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop) | Damir Sokolovsky ([@heydamir](https://x.com/heydamir)) | CC BY 4.0 | 8091f22 |
+| `gsap-*` | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | GreenSock | MIT | aed9cfd |
+| `threejs-*` | [cloudai-x/threejs-skills](https://github.com/cloudai-x/threejs-skills) | CloudAI-X | MIT | 0e18186 |
+| `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`, `review-animations`, `write-swift` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | f2a50de |
 
-The `unslop` skill is an adaptation of a CC BY 4.0 work: credit to Damir Sokolovsky must be kept in any copy or adaptation of it.
+The `website-build` workflow follows Joanna Stoffregen's guide "9 Claude skills for websites that don't look AI-made" (labsbit.ai).
 
-MIT and Apache 2.0 notices for the original works are available in their repositories linked above.
+Not bundled, installed separately when needed: [transitions.dev](https://github.com/Jakubantalik/transitions.dev) (its licence forbids redistributing the library), [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [MengTo/Skills](https://github.com/MengTo/Skills) and [ThreeUI](https://github.com/MengTo/threeui).

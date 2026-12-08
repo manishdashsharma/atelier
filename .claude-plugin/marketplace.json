@@ -5,19 +5,19 @@
     "url": "https://github.com/manishdashsharma"
   },
   "metadata": {
-    "description": "Opinionated UI/UX skills for building interfaces that look designed, not generated.",
-    "version": "1.0.0"
+    "description": "Curated design and motion skills for websites that do not look AI-made.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "ui-ux",
       "source": "./",
-      "description": "Tailwind-first UI/UX skills: design direction, tokens, motion, Apple-style interaction, Expo, shadcn/ui, accessibility, writing, anti-slop, reviews and reference-matching loops.",
-      "version": "1.0.0",
+      "description": "website-build workflow plus frontend-design, Taste, Impeccable, unslop, GSAP, Three.js and Emil Kowalski's motion skills.",
+      "version": "2.0.0",
       "author": { "name": "Manish Dash Sharma" },
       "license": "MIT",
       "category": "design",
-      "keywords": ["ui", "ux", "tailwind", "shadcn", "motion", "expo", "accessibility"]
+      "keywords": ["ui", "ux", "website", "motion", "gsap", "three.js"]
     }
   ]
 }

@@ -1,65 +1,157 @@
 ---
 name: learn-taste
-description: Turn the design corrections from a session (explicit corrections, silent edits, repeated nudges, rejections, confirmed choices) into strict rules with their reasons in DESIGN.md, or into lint/token checks, so the next agent doesn't repeat the mistake. Proposes first, writes only what the user approves. Use at the end of a UI session, or when the user says "remember this", "learn my taste", or keeps correcting the same thing.
+description: Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.
 disable-model-invocation: true
 ---
 
-# Learn Taste
+# Learning Taste
 
-Every correction is taste the agent didn't have. Written down, it never has to be given twice. This skill writes rules; it never changes component code and never adds a rule the user didn't express.
+Every correction a user makes is taste the agent didn't have. If it isn't written down, the next session makes the same mistake and the user corrects it again. This skill finds those corrections, turns each one into a rule with its reason, and writes it where the next agent will read it.
 
-## Rules
+It does ONE thing: write rules. It never changes component code, and it never adds a rule the user didn't express.
 
-1. **Only the user's taste.** Every rule traces to something they said, edited or confirmed.
-2. **Never invent a why.** No reason given → propose one marked *inferred* and get it confirmed.
-3. **Propose, then stop.** Write only what's approved.
-4. **A check beats a sentence.** If a violation can be matched in code (a banned value, raw hex instead of a token, `transition-all`, `ease-in`), propose a lint rule, a token restriction or a test, plus a one-line rule for the why.
-5. **Write for an agent that wasn't here.** Name the component class, the value, the token, the file.
+## Hard Rules
 
-## 1. Collect
+1. **Only the user's taste.** Every rule traces back to something the user said, edited, or confirmed. Never add a rule because it seems like good practice. That's your taste, and your taste is what the user was correcting.
+2. **Never invent a why.** If the user gave no reason, propose one marked *inferred* and get it confirmed before writing. A wrong why is worse than none: the next agent extends the reasoning to cases it doesn't fit.
+3. **Propose, then stop.** Present every candidate and write only what the user approves. A wrong rule repeats in every future session, exactly like the mistake would have.
+4. **A check beats a sentence.** If a violation can be found by matching code (a banned value, a raw hex instead of a token, a forbidden property), propose a lint rule, a token restriction, or a test. A check runs every time. A sentence in a long file gets skipped when the agent's context is full.
+5. **Write for an agent that wasn't here.** No "like we discussed" or "the card from earlier". Name the class of component, the value, the token, the file.
 
-Read the whole conversation (and named earlier transcripts under `~/.claude/projects/<project>/` if asked). Five signals:
+## Workflow
 
-| Signal | Example |
-| --- | --- |
-| Explicit correction | "No, semi-transparent shadow, not a border" |
-| Silent edit | user changed `duration-300` to `duration-200` in a file you wrote |
-| Repeated nudge | "smaller" → "still too big" → "ok" — record where they landed |
-| Revert / rejection | "undo that", picked variant B over A |
-| Confirmed non-obvious choice | "yes, keep the icon outside the button" |
+### Phase 1: Collect corrections
 
-Skip functional bugs, one-off content and task misunderstandings.
+Read the current conversation from the first turn. If the user names earlier sessions and you can read their transcripts (Claude Code stores them as JSONL under `~/.claude/projects/<project>/`), read those too.
 
-## 2. Filter
+Explicit corrections are the minority. Look for all five signals:
 
-Would a fresh agent building a *different* component here make the same mistake? No → skip. Yes → does `DESIGN.md` / `CLAUDE.md` already cover it? Same rule → it failed; rewrite it stricter (a number, a token, "never"). Contradicts → show both, the user picks. Matchable in code → check candidate. Applies across all projects → ask where their global rules live (e.g. `~/.claude/CLAUDE.md`).
+| Signal | Example | What it tells you |
+| --- | --- | --- |
+| Explicit correction | "No, semi-transparent shadow, not a border" | The rule, often with the why |
+| Silent edit | User changed `duration: 400` to `200` in a file you wrote | Your default was wrong and their value is the rule. Find these through notices that a file changed outside your edits, or by diffing a file against what you last wrote |
+| Repeated nudge | "Smaller." → "Still too big." → "Ok" | Your default was off by the total distance. Record where they landed, not the steps |
+| Revert or rejection | "Undo that", picking variant B over A, deleting something you added | What not to do. The why is usually missing, so it goes to Phase 3's questions |
+| Confirmed non-obvious choice | "Yes, keep the icon outside the button" | A choice a fresh agent might not repeat. Record it only if a fresh agent would plausibly do otherwise |
 
-## 3. Generalize
+For each one, capture the user's exact words (or the diff), what you had done, what they wanted instead, and any reason they gave.
 
-Pick the narrowest level that would have prevented the mistake on the next, different component: not the instance ("the pricing card"), not universal ("never borders"), but the class ("Raised surfaces — cards, popovers, menus — use `shadow-raised`, never a solid border"). Strict wording with this codebase's values. Self-test: reading only the rule and its why, would an agent produce what the user wanted?
+Skip what isn't taste: functional bugs, content specific to one screen ("the headline should say Pricing"), and corrections to your understanding of the task.
 
-## 4. Place
+**Completion criterion:** every turn has been read, and every correction is listed with its source quote or diff.
 
-Default: `DESIGN.md` under `## Rules`, sectioned Surfaces · Color · Typography · Spacing & layout · Motion · Interaction · Copy. A section over ~40 lines that matters only for some tasks → a project skill with a pointer in DESIGN.md. Make sure CLAUDE.md/AGENTS.md says `Before building or changing UI, read DESIGN.md.`
+### Phase 2: Filter
 
-```md
-## Rules
+Walk every correction through this tree:
 
-### Surfaces
-- **Raised surfaces (cards, popovers, menus) use `shadow-raised`, never a solid border.**
-  Why: a border makes them look flat and heavy; the shadow separates them in both themes.
-  <!-- 2026-12-01: "no, semi-transparent shadow, not a border" -->
+```
+Would a fresh agent building a DIFFERENT component in this repo make the same mistake?
+├── No (a one-off: this campaign's color, this page's layout) → Skipped
+└── Yes
+    ├── Does an existing rule cover it? Check DESIGN.md, CLAUDE.md / AGENTS.md, project skills.
+    │   ├── Yes, and it says the same thing → The rule failed. Rewrite it stricter
+    │   │   (a number, a token, "never") instead of adding a duplicate.
+    │   ├── Yes, and it contradicts → Conflict. Show both; the user picks.
+    │   └── No → continue
+    ├── Can a violation be found by matching code? → Check candidate.
+    │   Keep a one-line rule too, so the why is recorded somewhere.
+    └── Did the user say it applies everywhere, not just here? → Ask where their global rules live.
+        Otherwise it's a project rule.
 ```
 
-## 5. Report and stop
+**Completion criterion:** every Phase 1 correction ends as Skipped, Rewrite, Conflict, Check candidate, or a rule to generalize.
+
+### Phase 3: Generalize and find the why
+
+Pick the narrowest level that would have prevented the mistake on the next, different component:
+
+| Level | Example | Verdict |
+| --- | --- | --- |
+| Instance | "The pricing card gets a shadow, not a border" | Too narrow: it only protects this card |
+| Class | "Raised surfaces (cards, popovers, menus) separate from the background with `shadow-raised`, never a solid border" | Write this |
+| Universal | "Never use borders" | Too broad: breaks inputs, dividers, tables |
+
+If the same correction came up on two or more different components, that's evidence for the class level. If two levels both seem right, ask.
+
+Write the rule strictly: values and token names from this codebase, "always" or "never", no "prefer" or "try to". Use softer wording only when the user framed it as a preference.
+
+Then the why. Use the user's reason, in their words, when they gave one. Otherwise write your best candidate, mark it *inferred*, and put it in the questions for the user.
+
+**Self-test before proposing:** read only the rule and its why, then picture the original task. Would an agent that knows nothing else produce what the user wanted? If it could still produce the wrong version, the rule is too vague. Add the value, the token, or the exception.
+
+**Completion criterion:** every kept rule has a level and a why marked as the user's or *inferred*.
+
+### Phase 4: Decide where it goes
+
+```
+Check candidate?
+├── Yes → lint rule, token restriction, or test, plus a one-line rule in DESIGN.md
+└── No
+    ├── Is DESIGN.md's section for this aspect over ~40 lines, AND relevant to only some tasks
+    │   (motion rules don't matter when building a settings form)?
+    │   └── Yes → move the whole section into a project skill and leave a one-line pointer in DESIGN.md
+    └── Default → DESIGN.md at the repo root, under the matching section:
+        Surfaces · Color · Typography · Spacing & layout · Motion · Interaction · Copy
+```
+
+Create DESIGN.md or the section if it's missing.
+
+**Make sure it gets read.** A DESIGN.md that no agent loads changes nothing. If neither CLAUDE.md nor AGENTS.md points to it, propose adding this line to whichever one the project uses: `Before building or changing UI, read DESIGN.md.`
+
+Entry format:
+
+```md
+## Surfaces
+
+- **Raised surfaces (cards, popovers, menus) use `shadow-raised`, never a solid border.**
+  Why: a solid border makes a raised surface look flat and heavy; a semi-transparent shadow separates it from the background and adapts to both themes.
+  <!-- 2026-11-12: "no, semi-transparent shadow, not a border" -->
+```
+
+The comment holds the date and the user's words. When a later correction conflicts, it shows which rule is newer and what the user actually said.
+
+### Phase 5: Report and stop
+
+Present the report below, then stop.
+
+### Phase 6: Write on approval
+
+Write only the approved items. Show the resulting diff of DESIGN.md (and any skill or config file). For a check, implement it and run it across the codebase. If it flags existing code, report the count and ask whether to make it a warning or fix the violations. Never fix them without asking, because that changes component code.
+
+## Required Output Format
+
+### Rules to add
 
 | # | You said | Rule | Why | Where |
 | --- | --- | --- | --- | --- |
-| 1 | "semi-transparent shadow, not a border" | Raised surfaces use `shadow-raised`, never a border | flat and heavy; shadow adapts to both themes | DESIGN.md › Surfaces |
-| 2 | changed `duration-300` → `duration-200` in `dropdown.tsx` | Dropdowns open in 200ms | *inferred:* 300 felt sluggish on a frequent surface | DESIGN.md › Motion |
+| 1 | "no, semi-transparent shadow, not a border" | Raised surfaces use `shadow-raised`, never a solid border | Solid borders look flat and heavy; shadows adapt to both themes | DESIGN.md › Surfaces |
+| 2 | Changed `duration: 400` → `200` in `Dropdown.tsx` | Dropdowns open in 200ms | *inferred:* 400ms felt sluggish on a surface opened many times a day | DESIGN.md › Motion |
 
-Then: **Needs your answer** (inferred whys, generalization level, global vs project), **Conflicts**, **Make it a check** (exact config and what it flags today), **Skipped**. Close with: "Say `write all` or `write 1, 3`." No corrections this session → say so in one line.
+### Needs your answer
 
-## 6. Write on approval
+Each *inferred* why, each ambiguous generalization level, and each global-or-project question. One line each, with your recommendation.
 
-Write only approved items, show the diff. For a check, implement and run it; if it flags existing code, report the count and ask before fixing anything.
+### Conflicts
+
+The existing rule, the new correction, and which one you'd keep.
+
+### Make it a check
+
+Each check candidate with its exact implementation (the rule config or test), and what it would flag in the current codebase.
+
+### Skipped
+
+One line per skipped correction and why, so the user can override.
+
+Close with: "Say `write all` or `write 1, 3`, and answer the questions above."
+
+If the session had no taste corrections, say so in one line. That's a good result, not a failure.
+
+## Invocation Variants
+
+| Invocation | Behavior |
+| --- | --- |
+| `/learn-taste` | Current session, full workflow, stop at the report |
+| `/learn-taste <sessions>` | Also read the named or most recent N session transcripts |
+| `write all` / `write 1, 3` | Write the approved items from the last report |
+| `/learn-taste prune` | Read DESIGN.md and propose merges for duplicates, fixes for contradictions, and stricter wording for vague rules. Same propose-then-stop rule |
